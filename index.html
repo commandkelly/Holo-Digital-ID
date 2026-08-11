@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holo Digital ID</title>
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#0c0c0c"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8cc4"/><stop offset="0.5" stop-color="#ffd078"/><stop offset="1" stop-color="#7eb0ff"/></linearGradient></defs><rect x="34" y="24" width="52" height="72" rx="10" fill="url(#g)"/><rect x="40" y="30" width="40" height="44" rx="6" fill="#ffffff" opacity="0.85"/><rect x="40" y="79" width="22" height="5" rx="2.5" fill="#ffffff"/><rect x="68" y="78" width="12" height="12" rx="2" fill="#ffffff"/></svg>
+</template>
+<style>
+  @font-face { font-family: "Gelica"; src: url("assets/Gelica-Regular.otf") format("opentype"); font-weight: 400 500; font-style: normal; font-display: swap; }
+  html, body { margin: 0; padding: 0; background: #0c0c0c; height: 100%; overflow: hidden; }
+  a { color: #05C770; text-decoration: none; }
+  a:hover { color: #AEF96C; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #frame { position: relative; width: 1300px; height: 1040px; overflow: hidden; background: url(assets/bg-flowers.png) center / cover no-repeat; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; flex: none; transform-origin: center center; }
+  #cardWrap { position: absolute; left: 50%; top: 50%; margin-left: -283.4px; margin-top: -364px; width: 566.8px; height: 728px; perspective: 1400px; }
+  #card { position: relative; width: 566.8px; height: 728px; border-radius: 52px; background-color: rgb(255,255,255); box-shadow: -2.6px 2.6px 36.4px 0px rgba(0,0,0,0.1); transform-style: preserve-3d; will-change: transform; }
+  #rim { position: absolute; inset: -12px; border-radius: 64px; background: linear-gradient(145deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.1) 26%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.18) 72%, rgba(255,255,255,0.65) 100%); backdrop-filter: blur(10px) saturate(1.9) brightness(1.12); -webkit-backdrop-filter: blur(10px) saturate(1.9) brightness(1.12); box-shadow: 0 0 18px rgba(255,255,255,0.25); pointer-events: none; transform: translateZ(-1px); }
+  #face { position: absolute; inset: 0; border-radius: 52px; overflow: hidden; transform-style: preserve-3d; }
+  #photo { position: absolute; left: 0; top: -35.168px; width: 566.8px; height: 577.2px; overflow: hidden; border-radius: 41.6px; background: url(assets/portrait.png) 50% 100% / 151.404% 123.257% no-repeat, url(assets/photo-base.png) center / cover no-repeat; }
+  #idNum { position: absolute; left: 409.232px; top: 66.945px; opacity: 0.28; font-weight: 400; font-size: 23.4px; white-space: nowrap; line-height: 100%; letter-spacing: 0.010em; color: rgb(0,0,0); }
+  #nameBlock { position: absolute; left: 36.4px; top: 571.84px; display: flex; flex-direction: column; gap: 8.49px; align-items: flex-start; }
+  #nameBlock .name { font-family: Gelica, Georgia, serif; font-weight: 500; font-size: 37.24px; white-space: nowrap; line-height: 100%; letter-spacing: 0.010em; color: rgb(0,0,0); }
+  #nameBlock .role { opacity: 0.28; font-weight: 400; font-size: 25.475px; white-space: nowrap; line-height: 100%; letter-spacing: 0.010em; color: rgb(0,0,0); }
+  #qr { position: absolute; left: 389.425px; top: 567.99px; width: 140.97px; height: 140.97px; background: url(assets/qr.png) center / cover no-repeat; }
+  .foil { position: absolute; inset: 0; border-radius: 52px; pointer-events: none; opacity: 0; }
+  #foilA { background-image: repeating-linear-gradient(10deg, hsl(2,100%,73%) 8%, hsl(53,100%,69%) 16%, hsl(93,100%,69%) 24%, hsl(176,100%,76%) 32%, hsl(228,100%,74%) 40%, hsl(283,100%,73%) 48%, hsl(2,100%,73%) 56%); background-size: 380% 380%; background-repeat: no-repeat; background-position: 50% 50%; mix-blend-mode: overlay; filter: brightness(1.06) contrast(2.2) saturate(1.45); }
+  #foilB { background-image: repeating-linear-gradient(104deg, hsl(2,100%,73%) 13%, hsl(53,100%,69%) 26%, hsl(93,100%,69%) 39%, hsl(176,100%,76%) 52%, hsl(228,100%,74%) 65%, hsl(283,100%,73%) 78%, hsl(2,100%,73%) 91%); background-size: 300% 300%; background-repeat: no-repeat; background-position: 50% 50%; mix-blend-mode: color-dodge; filter: brightness(0.8) contrast(2) saturate(1.7); }
+  #foilC { background-image: repeating-linear-gradient(96deg, rgba(255,255,255,0.5) 0px, rgba(255,255,255,0) 2px, rgba(0,0,0,0.16) 3px, rgba(255,255,255,0) 5px); background-repeat: repeat; background-position: 50% 50%; mix-blend-mode: overlay; filter: contrast(1.3); }
+  #motif { position: absolute; inset: 0; border-radius: 52px; opacity: 0; pointer-events: none; mix-blend-mode: color-dodge; filter: saturate(1.45); background-image: linear-gradient(126deg, rgba(255,140,196,0.9) 0%, rgba(255,208,120,0.9) 22%, rgba(150,255,222,0.85) 46%, rgba(126,176,255,0.9) 70%, rgba(214,150,255,0.9) 100%); background-size: 180% 180%; background-position: 50% 50%; -webkit-mask-image: url(assets/motif-mask.png), linear-gradient(90deg, rgba(0,0,0,0) 20%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 80%); mask-image: url(assets/motif-mask.png), linear-gradient(90deg, rgba(0,0,0,0) 20%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 80%); -webkit-mask-size: 151.404% 123.257%, 220% 220%; mask-size: 151.404% 123.257%, 220% 220%; -webkit-mask-position: 50% 68%, 50% 50%; mask-position: 50% 68%, 50% 50%; -webkit-mask-repeat: no-repeat, no-repeat; mask-repeat: no-repeat, no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; }
+  #glareLayer { position: absolute; inset: 0; border-radius: 52px; overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
+  #glare { position: absolute; left: 50%; top: 50%; width: 58%; height: 44%; opacity: 0; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.18) 46%, rgba(255,255,255,0) 100%); }
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="frame">
+  <div id="cardWrap">
+    <div id="card">
+      <div id="rim"></div>
+      <div id="face">
+        <div id="photo"><span id="idNum">ID 038575</span></div>
+        <div id="nameBlock">
+          <span class="name">Kalice M.</span>
+          <span class="role">Panelist</span>
+        </div>
+        <div id="qr"></div>
+        <div id="foilA" class="foil"></div>
+        <div id="foilB" class="foil"></div>
+        <div id="foilC" class="foil"></div>
+        <div id="motif"></div>
+        <div id="glareLayer"><div id="glare"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(function () {
+  var frame = document.getElementById('frame');
+  function fit() {
+    var s = Math.min(window.innerWidth / 1300, window.innerHeight / 1040);
+    frame.style.transform = 'scale(' + s + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  var cardWrap = document.getElementById('cardWrap');
+  var card = document.getElementById('card');
+  var foilA = document.getElementById('foilA');
+  var foilB = document.getElementById('foilB');
+  var foilC = document.getElementById('foilC');
+  var motif = document.getElementById('motif');
+  var glare = document.getElementById('glare');
+  var layers = [
+    { el: foilA, rate: 1, base: 0.13, gain: 0.42, cap: 0.52 },
+    { el: foilB, rate: -0.7, base: 0.07, gain: 0.24, cap: 0.32 },
+    { el: foilC, rate: 1.8, base: 0.05, gain: 0.17, cap: 0.24 },
+  ];
+
+  var tiltMax = 16;
+  var parallax = 0.26;
+  var glareOn = true;
+
+  function follower(k) { return { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, speed: 0, k: k }; }
+  var tilt = follower(0.16);
+  var sheet = follower(0.085);
+
+  var aim = { x: 0, y: 0 };
+  var touched = false;
+  var kick = { x: 0, y: 0, life: 0 };
+  var idle = 0;
+  var release = 1;
+  var grab = 1;
+  var handoff = { x: 0, y: 0 };
+  var grabFrom = { x: 0, y: 0 };
+  var lift = 0;
+  var t0 = null;
+
+  function step(f) {
+    var px = f.x, py = f.y;
+    f.x += (f.tx - f.x) * f.k;
+    f.y += (f.ty - f.y) * f.k;
+    f.vx = f.x - px;
+    f.vy = f.y - py;
+    var raw = Math.min(1, Math.hypot(f.vx, f.vy) * 14);
+    f.speed += (raw - f.speed) * (raw > f.speed ? 0.45 : 0.06);
+  }
+  function smoothstep(v) { var t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); }
+  function adjust(v, aMin, aMax, bMin, bMax) { return bMin + ((bMax - bMin) * (v - aMin)) / (aMax - aMin); }
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (t0 === null) t0 = now;
+    var time = (now - t0) / 1000;
+
+    if (!touched) {
+      idle += 0.0042;
+      var dx = Math.sin(idle) * 0.22;
+      var dy = Math.cos(idle * 0.73) * 0.16;
+      release = Math.min(1, release + 0.016);
+      var k = release * release;
+      tilt.tx = handoff.x + (dx - handoff.x) * k;
+      tilt.ty = handoff.y + (dy - handoff.y) * k;
+    } else {
+      grab = Math.min(1, grab + 0.018);
+      var kg = grab * grab;
+      tilt.tx = grabFrom.x + (aim.x - grabFrom.x) * kg;
+      tilt.ty = grabFrom.y + (aim.y - grabFrom.y) * kg;
+    }
+
+    if (kick.life > 0) {
+      kick.life = Math.max(0, kick.life - 0.035);
+      var e = Math.sin(kick.life * Math.PI) * kick.life;
+      tilt.tx += kick.x * e;
+      tilt.ty += kick.y * e;
+    }
+
+    step(tilt);
+    sheet.tx = tilt.x;
+    sheet.ty = tilt.y;
+    step(sheet);
+
+    var liftTarget = touched ? 26 : 0;
+    lift += (liftTarget - lift) * 0.1;
+    card.style.transform =
+      'rotateX(' + (-tilt.y * tiltMax).toFixed(2) + 'deg) rotateY(' +
+      (tilt.x * tiltMax).toFixed(2) + 'deg) translateZ(' + lift.toFixed(2) + 'px)';
+
+    var off = Math.min(1, Math.hypot(tilt.x, tilt.y));
+    var softOff = Math.min(1, Math.hypot(sheet.x, sheet.y));
+    var dSpot = Math.hypot(sheet.x + 0.42, sheet.y + 0.36);
+    var spot = smoothstep(1 - dSpot / 0.34);
+    var breath = 0.5 + 0.5 * Math.sin(time * 0.5) * Math.cos(time * 0.31);
+
+    var maskFade = ', linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 70%, rgba(0,0,0,0.2) 79%, rgba(0,0,0,0.16) 100%)';
+    for (var i = 0; i < layers.length; i++) {
+      var L = layers[i], el = L.el;
+      var t2 = parallax * L.rate;
+      el.style.backgroundPosition =
+        adjust(sheet.x, -1, 1, 50 - t2 * 100, 50 + t2 * 100).toFixed(1) + '% ' +
+        adjust(sheet.y, -1, 1, 50 - t2 * 100, 50 + t2 * 100).toFixed(1) + '%';
+      var o = Math.max(0, L.base + off * L.gain);
+      o *= 1 + spot * 0.85;
+      o *= 0.94 + breath * 0.06;
+      el.style.opacity = glareOn ? Math.min(L.cap, o).toFixed(3) : '0';
+      var m = 'radial-gradient(62% 62% at ' +
+        adjust(sheet.x, -1, 1, 26, 74).toFixed(1) + '% ' +
+        adjust(sheet.y, -1, 1, 26, 74).toFixed(1) +
+        '%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.12) 100%)' + maskFade;
+      el.style.webkitMaskImage = m;
+      el.style.maskImage = m;
+      el.style.webkitMaskComposite = 'source-in';
+      el.style.maskComposite = 'intersect';
+    }
+
+    var FROM = 0.34;
+    var reveal = smoothstep((softOff - FROM) / (1 - FROM));
+    motif.style.opacity = (reveal * 0.9 * (0.55 + spot * 0.45)).toFixed(3);
+    if (reveal > 0.001) {
+      var ang = Math.atan2(sheet.y, sheet.x) * (180 / Math.PI) + 90;
+      var mm = 'url(assets/motif-mask.png), linear-gradient(' + ang.toFixed(0) +
+        'deg, rgba(0,0,0,0) 22%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 78%)';
+      motif.style.webkitMaskImage = mm;
+      motif.style.maskImage = mm;
+      var bp = '50% 68%, ' + adjust(sheet.x, -1, 1, 78, 22).toFixed(1) + '% ' +
+        adjust(sheet.y, -1, 1, 78, 22).toFixed(1) + '%';
+      motif.style.webkitMaskPosition = bp;
+      motif.style.maskPosition = bp;
+      motif.style.backgroundPosition =
+        adjust(sheet.x, -1, 1, 70, 30).toFixed(1) + '% ' +
+        adjust(sheet.y, -1, 1, 70, 30).toFixed(1) + '%';
+    }
+
+    var smear = Math.min(1, sheet.speed) * 0.8;
+    var gAng = Math.atan2(sheet.vy, sheet.vx) * (180 / Math.PI);
+    glare.style.left = adjust(aim.x, -1, 1, 12, 88).toFixed(1) + '%';
+    glare.style.top = adjust(aim.y, -1, 1, 12, 88).toFixed(1) + '%';
+    glare.style.transform = 'translate(-50%, -50%) rotate(' + gAng.toFixed(0) +
+      'deg) scaleX(' + (1 + smear * 1.5).toFixed(2) + ') scaleY(' + (1 - smear * 0.25).toFixed(2) + ')';
+    glare.style.opacity = glareOn && touched ? Math.min(0.75, 0.42 + spot * 0.38).toFixed(3) : '0';
+  }
+
+  cardWrap.addEventListener('pointermove', function (e) {
+    var r = card.getBoundingClientRect();
+    aim.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+    aim.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+    if (!touched) {
+      touched = true;
+      grabFrom = { x: tilt.x, y: tilt.y };
+      grab = 0;
+    }
+    release = 0;
+  });
+
+  cardWrap.addEventListener('pointerleave', function () {
+    touched = false;
+    handoff = { x: tilt.x, y: tilt.y };
+    release = 0;
+    grab = 1;
+    var mag = Math.hypot(tilt.vx, tilt.vy);
+    if (mag > 0.002) {
+      kick = { x: tilt.vx * 2.6, y: tilt.vy * 2.6, life: 1 };
+    }
+  });
+
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
